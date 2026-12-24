@@ -1,0 +1,36 @@
+{% extends 'base.html' %}{% block title %}Support Agents{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="eyebrow">TEAM DIRECTORY</span>
+        <h2 class="fw-bold mb-0">Support agents</h2>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('add_agent') }}">+ Add agent</a>
+</div>
+<div class="row g-3">{% for a in agents %}
+    <div class="col-md-6 col-xl-4">
+        <div class="panel h-100">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="fw-bold mb-1">{{ a.name }}</h5>
+                    <div class="text-muted small">{{ a.email }}</div>
+                </div>
+                <span class="badge text-bg-{{ 'success' if a.status=='Available' else 'warning' if a.status=='Busy' else 'secondary' }}">{{ a.status }}</span>
+            </div>
+            <p class="small mt-3 mb-1">Experience: {{ a.experience_years }} years · Max active cases: {{ a.max_workload }}</p>
+            <div class="mb-3">{% for s in a.skills %}
+                <span class="skill-chip">{{ s.skill_name }} · {{ s.proficiency }}/5</span>
+                {% else %}
+                <span class="text-muted small">No skills added</span>{% endfor %}
+            </div>
+            <form method="post" action="{{ url_for('update_availability',agent_id=a.id) }}" class="d-flex gap-2">
+                <select class="form-select form-select-sm" name="status">
+                    <option {{ 'selected' if a.status=='Available' }}>Available</option>
+                    <option {{ 'selected' if a.status=='Busy' }}>Busy</option>
+                    <option {{ 'selected' if a.status=='Unavailable' }}>Unavailable</option>
+                </select>
+                <button class="btn btn-sm btn-outline-primary">Save</button>
+            </form>
+        </div>
+    </div>{% else %}
+    <p class="text-muted">No agents registered. Add your first agent.</p>{% endfor %}
+</div>{% endblock %}

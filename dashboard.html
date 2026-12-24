@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Admin Dashboard{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h2 class="fw-bold mb-0">Admin dashboard</h2>
+    </div><a class="btn btn-primary" href="{{ url_for('agents') }}">Manage agents</a>
+</div>
+<div class="row g-3 mb-4">
+    {% for label,value in [('Support agents',stats.agents),('Employees',stats.employees),
+    ('Open / active cases',stats.open),('Resolved cases',stats.resolved)] %}
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <p>{{ label }}</p>
+            <h2>{{ value }}</h2>
+        </div>
+    </div>{% endfor %}
+</div>
+<div class="panel">
+    <div class="d-flex justify-content-between mb-3">
+        <h5 class="fw-bold">Recent support cases</h5>
+        <a href="{{ url_for('cases') }}">View all</a>
+    </div>{% include 'case_table.html' %}
+</div>{% endblock %}

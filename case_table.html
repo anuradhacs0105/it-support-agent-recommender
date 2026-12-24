@@ -1,0 +1,94 @@
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Case</th>
+                <th>Employee</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for c in cases %}
+            <tr>
+                <!-- Case details -->
+                <td>
+                    <strong>#{{ c.id }} · {{ c.title }}</strong>
+                    <div class="small text-muted">
+                        {{ c.created_at.strftime('%d %b %Y') }}
+                    </div>
+                </td>
+
+                <!-- Employee -->
+                <td>{{ c.employee.name }}</td>
+
+                <!-- Issue category -->
+                <td>{{ c.category.category_name }}</td>
+
+                <!-- Priority -->
+                <td>{{ c.priority }}</td>
+
+                <!-- Case status -->
+                <td>
+                    {% if c.status == 'Resolved' %}
+                        <span class="badge text-bg-success">Resolved</span>
+                    {% elif c.status == 'Open' %}
+                        <span class="badge text-bg-warning">Open</span>
+                    {% else %}
+                        <span class="badge text-bg-primary">{{ c.status }}</span>
+                    {% endif %}
+                </td>
+
+                <!-- Actions -->
+                <td>
+                    {% if c.status != 'Resolved' %}
+
+                        <a class="btn btn-sm btn-outline-primary mb-1"
+                           href="{{ url_for('recommend', case_id=c.id) }}">
+                            Recommend
+                        </a>
+
+                        {% if c.status == 'Open' %}
+                        <form method="POST"
+                              action="{{ url_for('update_case', case_id=c.id) }}"
+                              class="d-inline">
+                            <input type="hidden" name="status" value="In Progress">
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-secondary mb-1">
+                                Start Progress
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('update_case', case_id=c.id) }}"
+                              class="d-inline">
+                            <input type="hidden" name="status" value="Resolved">
+                            <button type="submit"
+                                    class="btn btn-sm btn-success mb-1">
+                                Resolve
+                            </button>
+                        </form>
+
+                    {% else %}
+                        <span class="text-success small">
+                            Case completed
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">
+                    No cases submitted yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

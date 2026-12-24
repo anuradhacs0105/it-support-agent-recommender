@@ -1,0 +1,69 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Agent Recommendations{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-2">Recommended Support Agents</h2>
+    <p class="text-muted">Select the most suitable agent for this support case.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>{{ case.title }}</h5>
+            <p><strong>Category:</strong> {{ case.category.category_name }}</p>
+            <p><strong>Priority:</strong> {{ case.priority }}</p>
+            <p><strong>Description:</strong> {{ case.description }}</p>
+        </div>
+    </div>
+
+    {% if recommendations %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Agent</th>
+                    <th>Total Score</th>
+                    <th>Skill (50%)</th>
+                    <th>Experience (20%)</th>
+                    <th>Availability / Workload (20%)</th>
+                    <th>Previous Work (10%)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recommendations %}
+                <tr>
+                    <td>
+                        <strong>{{ item.agent.name }}</strong><br>
+                        <small>{{ item.agent.email }}</small>
+                    </td>
+                    <td><strong>{{ item.score }}%</strong></td>
+                    <td>{{ item.skill }}%</td>
+                    <td>{{ item.experience }}%</td>
+                    <td>{{ item.capacity }}%</td>
+                    <td>{{ item.history }}%</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('assign_agent', case_id=case.id, agent_id=item.agent.id) }}">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Assign Agent
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        No eligible agents found for this case. Check agent skills, availability and workload.
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('cases') }}" class="btn btn-outline-secondary mt-3">
+        Back to Cases
+    </a>
+</div>
+{% endblock %}

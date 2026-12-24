@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Employee Registration{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrap">
+
+    <form method="post" class="form-card">
+
+        <h2 class="fw-bold">Create employee account</h2>
+
+        <p class="text-muted">
+            Register to raise and track IT issues.
+        </p>
+
+        <label class="form-label">Full name</label>
+        <input
+            class="form-control mb-3"
+            type="text"
+            name="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label class="form-label">Work email</label>
+        <input
+            class="form-control mb-3"
+            type="email"
+            name="email"
+            placeholder="Enter your work email"
+            required
+        >
+
+        <label class="form-label">Department</label>
+        <input
+            class="form-control mb-3"
+            type="text"
+            name="department"
+            placeholder="Enter your department"
+        >
+
+        <label class="form-label">
+            Password (minimum 8 characters)
+        </label>
+
+        <input
+            class="form-control mb-4"
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary w-100">
+            Register
+        </button>
+
+        <hr class="my-4">
+
+        <p class="text-center mb-2">
+            Already have an account?
+        </p>
+
+        <a href="{{ url_for('login', role='employee') }}"
+           class="btn btn-outline-primary w-100">
+            Employee Login
+        </a>
+
+        <p class="text-center mt-3 mb-0">
+            <a href="{{ url_for('index') }}">Back to Home</a>
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

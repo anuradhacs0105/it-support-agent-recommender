@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Update Case{% endblock %}{% block content %}
+<div class="form-card wide">
+    <h2 class="fw-bold">Update case #{{ case.id }}</h2>
+    <p class="text-muted">{{ case.title }} · Assigned to {{ case.assignment.agent.name if case.assignment else 'No agent' }}</p>
+    <form method="post">
+        <label class="form-label">Case status</label>
+        <select class="form-select mb-3" name="status">
+            {% for s in ['Open','In Progress','Resolved'] %}
+            <option {{ 'selected' if case.status==s }}>{{ s }}</option>{% endfor %}
+        </select>
+        <label class="form-label">Resolution / update notes</label>
+        <textarea class="form-control mb-4" rows="5" name="solution" placeholder="Describe troubleshooting steps and final solution..."></textarea>
+        <button class="btn btn-primary">Save update</button>
+        <a class="btn btn-light" href="{{ url_for('cases') }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}
